@@ -129,8 +129,8 @@ svg .i-agua-2 { stroke: var(--solimoes); }
 .cartao {
   position: fixed; z-index: 20;
   left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
-  bottom: calc(68px + env(safe-area-inset-bottom));
-  max-height: 54vh; max-height: 54svh; overflow-y: auto; overscroll-behavior: auto;
+  bottom: calc(132px + env(safe-area-inset-bottom)); /* acima do dock e do botão da lista */
+  max-height: 46vh; max-height: 46svh; overflow-y: auto; overscroll-behavior: auto;
   padding: 16px 16px 14px;
   background: rgba(14, 18, 23, 0.94);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -199,7 +199,7 @@ svg .i-agua-2 { stroke: var(--solimoes); }
   position: fixed; z-index: 25;
   left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
   bottom: calc(12px + env(safe-area-inset-bottom));
-  min-height: 48px; padding: 0 20px; cursor: pointer;
+  min-height: 44px; padding: 0 20px; cursor: pointer;
   background: var(--gold); color: var(--ink); border: 0; border-radius: 4px;
   font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.01em;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
@@ -209,12 +209,59 @@ svg .i-agua-2 { stroke: var(--solimoes); }
 .btn-lista:active { transform: translateY(1px); }
 .btn-lista:focus-visible { outline-color: var(--sand); outline-offset: 3px; }
 
+/* ---------------------------------------------------------------- dock (navegação entre paradas) */
+.dock {
+  position: fixed; z-index: 24;
+  left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; gap: 2px;
+  padding: 2px 4px;
+  background: rgba(14, 18, 23, 0.94);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--line-2); border-radius: 4px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+.dock__nav {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  width: 100%; min-width: 44px; min-height: 48px; padding: 2px 0; cursor: pointer;
+  background: transparent; color: var(--gold-3); border: 0; border-radius: 2px;
+}
+.dock__nav svg { display: block; }
+.dock__rot { font-size: 0.6875rem; line-height: 1.1; letter-spacing: 0.02em; }
+.dock__nav:hover:not(:disabled) { background: rgba(212, 168, 90, 0.16); }
+.dock__nav:disabled { color: var(--mute); opacity: 0.45; cursor: default; }
+.dock__nav:focus-visible, .dock__ponto:focus-visible { outline: 2px solid var(--sand); outline-offset: -2px; }
+.dock__centro { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.dock__nome {
+  text-align: center; font: 500 0.8125rem/1.3 var(--f-body); color: var(--sand);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dock__pontos { display: flex; justify-content: center; list-style: none; }
+.dock__pontos li { display: flex; flex: 1 1 0; max-width: 28px; min-width: 0; }
+.dock__ponto {
+  display: grid; place-items: center; width: 100%; height: 30px; padding: 0; cursor: pointer;
+  background: transparent; border: 0;
+}
+.dock__ponto::before {
+  content: ""; width: 8px; height: 8px; background: var(--line-2); border-radius: 1px;
+  transition: background 160ms var(--ease), transform 160ms var(--ease);
+}
+.dock__ponto:hover::before { background: var(--sand-2); }
+.dock__ponto[aria-current="true"]::before { background: var(--gold); transform: scale(1.5); }
+@media (prefers-reduced-motion: reduce) { .dock__ponto::before { transition: none; } }
+
 @media (min-width: 760px) {
-  .cartao { left: 24px; right: auto; bottom: 24px; width: 400px; max-height: 70vh; padding: 20px 20px 16px; }
+  .cartao { left: 24px; right: auto; width: 400px; max-height: 70vh; padding: 20px 20px 16px; }
   .cartao__nome { font-size: 1.75rem; }
   .cartao--recolhido { padding-top: 4px; padding-bottom: 4px; }
   .cartao__linha { font-size: 1rem; }
-  .btn-lista { left: auto; right: 24px; bottom: 24px; }
+  .dock__rot { font-size: 0.75rem; }
+}
+/* Largo: cartão à esquerda, dock no meio e botão da lista à direita, na mesma faixa. */
+@media (min-width: 1100px) {
+  .cartao { bottom: 24px; }
+  .dock { left: 440px; right: 240px; bottom: 24px; grid-template-columns: 76px minmax(0, 1fr) 76px; }
+  .btn-lista { left: auto; right: 24px; bottom: 24px; min-height: 48px; }
 }
 
 /* ---------------------------------------------------------------- lista (diálogo e fallback) */
@@ -264,7 +311,7 @@ html.js:not(.sem-mundo) .lista__fechar { display: block; }
 @keyframes lista-entra { from { opacity: 0; } to { opacity: 1; } }
 
 /* modo lista (sem mundo / sem JS): conteúdo inline, rolável, sozinho na página */
-html.sem-mundo .legenda, html.sem-mundo #mundo, html.sem-mundo .cartao, html.sem-mundo .btn-lista, html.sem-mundo .pular,
+html.sem-mundo .legenda, html.sem-mundo #mundo, html.sem-mundo .cartao, html.sem-mundo .dock, :root:not(.js) .dock, html.sem-mundo .btn-lista, html.sem-mundo .pular,
 :root:not(.js) .legenda, :root:not(.js) #mundo, :root:not(.js) .cartao, :root:not(.js) .btn-lista { display: none; }
 html.sem-mundo .lista, :root:not(.js) .lista { display: block; position: static; }
 html.sem-mundo .lista__papel, :root:not(.js) .lista__papel { padding-top: 40px; }

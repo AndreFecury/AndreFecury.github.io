@@ -66,7 +66,23 @@
     <div id="rolagem"></div>
   </div>
 
-  <aside id="cartao" class="cartao" role="region" aria-label="Detalhes da ilha em foco" aria-live="polite" tabindex="-1"></aside>
+  <aside id="cartao" class="cartao" role="region" aria-label="Detalhes da ilha em foco" tabindex="-1"></aside>
+
+  <nav id="dock" class="dock" aria-label="Navegação entre projetos">
+    <button id="dock-ant" class="dock__nav" type="button" aria-label="Projeto anterior">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+      <span class="dock__rot">Anterior</span>
+    </button>
+    <div class="dock__centro">
+      <p id="dock-nome" class="dock__nome"></p>
+      <ol id="dock-pontos" class="dock__pontos"></ol>
+    </div>
+    <button id="dock-prox" class="dock__nav" type="button" aria-label="Próximo projeto">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+      <span class="dock__rot">Próxima</span>
+    </button>
+    <p id="dock-anuncio" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+  </nav>
 
   <button id="btn-lista" class="btn-lista" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="lista-projetos">Ver lista de projetos</button>
 

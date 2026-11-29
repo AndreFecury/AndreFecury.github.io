@@ -35,3 +35,9 @@ Constantes em `PARAMS` (`index.js`): `smoothTime` (inércia da rolagem), `assemb
 ## Limitações conhecidas
 - Se a direção (montar/desmontar) de uma ilha mudar no meio da transição, os blocos parcialmente montados "pulam" de posição (rolagem muito errática).
 - Três r170 só tem WebGL2; aparelhos só com WebGL1 caem na lista via `onError`.
+
+## Navegação e margens (v2.1)
+
+- `createWorld({ onSelect(id, índice) })`: chamado quando um toque/clique curto (não arrasto) cai numa ilha montada.
+- `mundo.setInsets({ top, bottom })`: informa quanto da tela a interface cobre (px CSS); a cena é deslocada para o centro da área livre. Em retrato o ajuste fixo antigo da câmera foi removido: quem decide é `setInsets`.
+- O voo entre paradas é feito por `js/nav.js` (rolagem animada da página); o motor segue só a rolagem.
