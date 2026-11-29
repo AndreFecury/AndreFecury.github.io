@@ -18,7 +18,7 @@ export const PESSOA = {
   email: 'fecury.andre5@gmail.com',
   titulo: 'Software Quality, Engineering, Automation',
   resumo:
-    'Estudante de Ciência da Computação na UNIP (Manaus) e estagiário de qualidade de software no SIDIA.',
+    'Estudante de Ciência da Computação na UNIP (Manaus) e Estagiário de Desenvolvimento de Testes (FOTA/FUS) no SIDIA.',
 };
 
 /**
@@ -36,12 +36,12 @@ export const ILHAS = [
     tipo: 'torre',
     nome: 'SIDIA',
     linha:
-      'Estágio em qualidade de software: validação de firmware FOTA/FUS, automação de testes em Python e análise de logs.',
+      'Estágio em desenvolvimento de testes de firmware FOTA/FUS: automação de testes em Python e análise de logs.',
     stack: ['FOTA', 'FUS', 'Python', 'Análise de logs', 'Scrum'],
     numero: { valor: 'jun 2026', rotulo: 'início do estágio', fonte: 'site atual (data.js, experiencia.inicio)' },
     repo: null,
     detalhes: [
-      'Cargo: Software QA & Test Engineer Intern, no SIDIA, Instituto de Ciência e Tecnologia.',
+      'Cargo: Estagiário de Desenvolvimento de Testes (FOTA/FUS), no SIDIA, Instituto de Ciência e Tecnologia.',
       'Validação de atualizações de firmware FOTA e FUS: integridade, instalação e comportamento do aparelho depois de cada atualização.',
       'Scripts em Python que executam rotinas repetitivas de teste e coletam resultados.',
       'Investigação de falhas a partir dos logs do sistema para isolar a causa raiz.',

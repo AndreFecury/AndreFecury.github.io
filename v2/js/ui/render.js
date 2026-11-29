@@ -1,6 +1,6 @@
 /*
  * Renderização em texto (sem DOM): usada no navegador pelo initUI e também pelo
- * script de _dev/gerar-estatico.mjs, que grava a mesma lista no index.html para
+ * script de tools/gerar-estatico.mjs, que grava a mesma lista no index.html para
  * funcionar sem JavaScript. Todo texto vem de data/projetos.js.
  */
 import { ICONES, ICONE_OURO } from './icones.js';
@@ -44,9 +44,9 @@ export function htmlRepo(ilha) {
   return `<a class="link-repo" href="${esc(ilha.repo)}" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de ${esc(ilha.nome)} (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a>`;
 }
 
-/** Interior do cartão da ilha em foco. */
+/** Detalhes do cartão (o que some no modo "Ver a arte"): descrição, tecnologias, número e repositório. */
 export function htmlCartao(ilha) {
-  return `<div class="cartao__corpo"><p class="cartao__tipo">${esc(rotuloTipo(ilha))}</p><h2 class="cartao__nome">${esc(ilha.nome)}</h2><p class="cartao__linha">${esc(ilha.linha)}</p>${htmlChips(ilha.stack)}${htmlNumero(ilha.numero)}${htmlRepo(ilha)}</div>`;
+  return `<p class="cartao__linha">${esc(ilha.linha)}</p>${htmlChips(ilha.stack)}${htmlNumero(ilha.numero)}${htmlRepo(ilha)}`;
 }
 
 function htmlArtigo(ilha) {

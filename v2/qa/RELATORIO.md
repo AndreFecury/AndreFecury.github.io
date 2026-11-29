@@ -55,3 +55,16 @@ Nada mais foi alterado. `projetos.js` não foi tocado; a conferência compara a 
 - Gestos de toque reais com inércia (fling), pinça e vários dedos; a emulação de toque do Chrome é simples.
 - Perda de contexto WebGL (`webglcontextlost`) e `visibilitychange` não foram provocados.
 - Se os textos de `projetos.js` batem com os READMEs dos repositórios (trabalho do líder).
+
+## Modo "Ver a arte" (cartão recolhível)
+
+Capturas `arte-*.jpg` (torre, AquaAlerta e Picped, cartão expandido e recolhido, 1440x900 e 375x812). Medido em Chrome headless com SwiftShader:
+
+- Barra recolhida: 54 px de altura (375 e 1440 px de largura); expandida: 245 a 364 px.
+- Escolha global: recolhida, continua recolhida ao rolar de ilha em ilha e ao recarregar (`sessionStorage`); só muda ao clicar de novo.
+- Tab expandido: pular, "?", "Ver a arte", link do repositório, "Ver lista de projetos". Recolhido: o link do repositório sai da ordem (detalhes com `inert` e `visibility: hidden`).
+- Botão 91x44 px (expandido) e 148x44 px (recolhido); `aria-expanded` e `aria-controls` conferidos.
+- Toque: gesto que começa sobre a barra (nome ou botão) rola a página (0 → 295 → 605 px). "Ver lista de projetos" abre e fecha com a barra recolhida.
+- AquaAlerta recolhida: poste vermelho e bloco dourado inteiros na tela, bem acima da barra.
+- Texto da lista (nome, linha, detalhes, stack, número) sem divergências com `projetos.js`; console sem erros.
+- Não medido: leitor de tela anunciando a troca do rótulo do botão; Safari/iOS; celular real.

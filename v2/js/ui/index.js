@@ -4,7 +4,7 @@
  * Todo texto vem de js/data/projetos.js (via parâmetros e render.js).
  */
 import { ARQUIPELAGO } from '../data/projetos.js';
-import { htmlLegenda, htmlCartao, htmlLista, hash } from './render.js';
+import { htmlLegenda, htmlCartao, htmlLista, hash, rotuloTipo } from './render.js';
 
 const FOCAVEIS =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -71,7 +71,48 @@ export function initUI({ ilhas, pessoa, legenda, meta, abrirLista: aoAbrir, fech
     larga.addEventListener('change', (e) => legendaAbrir(e.matches));
   }
 
-  /* ---- Cartão da ilha em foco ---- */
+  /* ---- Cartão da ilha em foco ----
+   * Estrutura fixa (o botão mantém o foco ao trocar de ilha): cabeçalho com tipo, nome e o
+   * botão "Ver a arte"; abaixo, os detalhes, que recolhem. A escolha vale para todas as ilhas
+   * e fica na sessão. */
+  const CHAVE_ARTE = 'mundo-arte-recolhido';
+  let recolhido = false;
+  try {
+    recolhido = sessionStorage.getItem(CHAVE_ARTE) === '1';
+  } catch {}
+
+  let elTipo = null, elNome = null, elDetalhe = null, elCorpo = null, btnArte = null;
+  if (cartao) {
+    cartao.innerHTML =
+      '<div class="cartao__cab"><div class="cartao__tit"><p class="cartao__tipo"></p><h2 class="cartao__nome"></h2></div>' +
+      '<button type="button" class="cartao__btn" aria-controls="cartao-detalhe" aria-expanded="true">Ver a arte</button></div>' +
+      '<div class="cartao__detalhe" id="cartao-detalhe"><div class="cartao__corpo"></div></div>';
+    elTipo = cartao.querySelector('.cartao__tipo');
+    elNome = cartao.querySelector('.cartao__nome');
+    elDetalhe = cartao.querySelector('.cartao__detalhe');
+    elCorpo = cartao.querySelector('.cartao__corpo');
+    btnArte = cartao.querySelector('.cartao__btn');
+  }
+
+  function aplicarArte() {
+    if (!cartao) return;
+    cartao.classList.toggle('cartao--recolhido', recolhido);
+    // inert tira os detalhes (inclusive o link do repositório) da ordem de Tab na hora.
+    elDetalhe.inert = recolhido;
+    btnArte.setAttribute('aria-expanded', String(!recolhido));
+    btnArte.textContent = recolhido ? 'Mostrar descrição' : 'Ver a arte';
+  }
+  if (btnArte) {
+    btnArte.addEventListener('click', () => {
+      recolhido = !recolhido;
+      try {
+        sessionStorage.setItem(CHAVE_ARTE, recolhido ? '1' : '0');
+      } catch {}
+      aplicarArte();
+    });
+    aplicarArte();
+  }
+
   let idAtual = null;
   function mostrarCartao(id) {
     if (!cartao) return;
@@ -82,7 +123,9 @@ export function initUI({ ilhas, pessoa, legenda, meta, abrirLista: aoAbrir, fech
       return;
     }
     if (ilha.id !== idAtual) {
-      cartao.innerHTML = htmlCartao(ilha);
+      elTipo.textContent = rotuloTipo(ilha);
+      elNome.textContent = ilha.nome;
+      elCorpo.innerHTML = htmlCartao(ilha);
       cartao.setAttribute('aria-label', `${ilha.nome}: detalhes`);
       idAtual = ilha.id;
     }

@@ -138,11 +138,38 @@ svg .i-agua-2 { stroke: var(--solimoes); }
   border-radius: 4px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
   opacity: 0; visibility: hidden; transform: translateY(14px);
-  transition: opacity 260ms var(--ease), transform 260ms var(--ease), visibility 0s linear 260ms;
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease), padding 260ms var(--ease), visibility 0s linear 260ms;
 }
 .cartao.visivel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .cartao__corpo { animation: entra 320ms var(--ease) both; }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Cabeçalho fixo: tipo + nome à esquerda, botão "Ver a arte" à direita. */
+.cartao__cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cartao__tit { min-width: 0; }
+.cartao__nome { overflow-wrap: anywhere; }
+.cartao__btn {
+  flex: none; min-width: 44px; min-height: 44px; padding: 0 12px; cursor: pointer;
+  background: transparent; color: var(--gold-3); border: 1px solid var(--gold); border-radius: 2px;
+  font: 500 0.875rem/1.2 var(--f-body);
+}
+.cartao__btn:hover { background: var(--gold); color: var(--ink); }
+.cartao__btn:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+/* Detalhes: altura anima de 1fr para 0fr; visibility some com eles do foco e da leitura. */
+.cartao__detalhe {
+  display: grid; grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows 260ms var(--ease), visibility 0s linear 0s;
+}
+.cartao__detalhe > .cartao__corpo { min-height: 0; overflow: hidden; }
+.cartao__tipo { max-height: 1.2em; overflow: hidden; transition: max-height 260ms var(--ease), opacity 260ms var(--ease); }
+/* Modo "Ver a arte": só a barra com o nome e o botão (<= 56 px), a cena fica livre. */
+.cartao--recolhido { padding-top: 4px; padding-bottom: 4px; overflow: hidden; touch-action: pan-y; }
+.cartao--recolhido .cartao__detalhe { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 260ms var(--ease), visibility 0s linear 260ms; }
+.cartao--recolhido .cartao__tipo { max-height: 0; opacity: 0; }
+.cartao--recolhido .cartao__nome { margin-top: 0; font-size: 1.125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) {
+  .cartao, .cartao__detalhe, .cartao__tipo { transition: none !important; }
+  .cartao__corpo { animation: none; }
+}
 .cartao__tipo { font: 500 0.75rem/1.2 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
 .cartao__nome { margin-top: 4px; font: 500 1.5rem/1.15 var(--f-display); letter-spacing: -0.01em; }
 .cartao__linha { margin-top: 8px; font-size: 0.9375rem; line-height: 1.5; color: var(--sand); }
@@ -185,6 +212,7 @@ svg .i-agua-2 { stroke: var(--solimoes); }
 @media (min-width: 760px) {
   .cartao { left: 24px; right: auto; bottom: 24px; width: 400px; max-height: 70vh; padding: 20px 20px 16px; }
   .cartao__nome { font-size: 1.75rem; }
+  .cartao--recolhido { padding-top: 4px; padding-bottom: 4px; }
   .cartao__linha { font-size: 1rem; }
   .btn-lista { left: auto; right: 24px; bottom: 24px; }
 }
