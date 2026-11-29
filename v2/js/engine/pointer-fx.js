@@ -9,9 +9,9 @@
  */
 import { Vector3 } from 'three';
 
-const IGNORAR = 'a,button,input,select,textarea,summary,[role="dialog"],#cartao,#lista-projetos,#legenda';
+const IGNORAR = 'a,button,input,select,textarea,summary,[role="dialog"],#cartao,#dock,#lista-projetos,#legenda';
 
-export function createPointerFX({ canvas, camera, data, off, vel, mobile, islands, onDirty }) {
+export function createPointerFX({ canvas, camera, data, off, vel, mobile, islands, onDirty, onSelect = null }) {
   const n = data.n;
   const R = mobile ? 5.0 : 4.2; // raio de influência (voxels)
   const PUSH = 1.5; // empurrão horizontal máximo
@@ -23,6 +23,7 @@ export function createPointerFX({ canvas, camera, data, off, vel, mobile, island
   const ptr = { active: false, x: 0, y: 0, type: 'mouse', downT: 0, downX: 0, downY: 0, tapPending: false, tx: 0, ty: 0 };
   const live = new Uint8Array(n); // ilha com energia (precisa simular)
   const act = new Uint8Array(n); // ilha elegível (montada e perto da câmera), definida pelo motor
+  const sel = new Uint8Array(n); // ilha que um toque pode selecionar (montada, mesmo que longe do foco)
   const org = new Vector3();
   const dir = new Vector3();
   const hit = new Vector3();
@@ -47,11 +48,11 @@ export function createPointerFX({ canvas, camera, data, off, vel, mobile, island
   }
 
   /** Acha o voxel mais próximo ao longo do raio, entre as ilhas ativas. Preenche hit/hitIsland. */
-  function pick() {
+  function pick(mask = act) {
     hitIsland = -1;
     let bestT = 1e9;
     for (let i = 0; i < n; i++) {
-      if (!act[i]) continue;
+      if (!mask[i]) continue;
       // distância do centro da esfera ao raio
       ctr.set(bc[i * 4] - org.x, bc[i * 4 + 1] - org.y, bc[i * 4 + 2] - org.z);
       const tc = ctr.dot(dir);
@@ -107,6 +108,14 @@ export function createPointerFX({ canvas, camera, data, off, vel, mobile, island
         ptr.tapPending = false;
         if (temHit) aplicarImpulso(hitIsland);
         temHit = temHit && querHover;
+        if (onSelect) {
+          // Seleção: o toque cai em alguma ilha montada? Preserva o acerto usado pelo empurrão.
+          const sh = hitIsland, hx = hit.x, hy = hit.y, hz = hit.z;
+          rayFrom(ptr.tx, ptr.ty);
+          if (pick(sel)) onSelect(hitIsland);
+          hitIsland = sh;
+          hit.set(hx, hy, hz);
+        }
       }
     }
     for (let i = 0; i < n; i++) {
@@ -239,5 +248,5 @@ export function createPointerFX({ canvas, camera, data, off, vel, mobile, island
     ptr.active = false;
   }
 
-  return { attach, detach, update, reset, act, live };
+  return { attach, detach, update, reset, act, sel, live };
 }

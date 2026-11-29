@@ -9,7 +9,7 @@ import { htmlLegenda, htmlCartao, htmlLista, hash, rotuloTipo } from './render.j
 const FOCAVEIS =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function initUI({ ilhas, pessoa, legenda, meta, abrirLista: aoAbrir, fecharLista: aoFechar } = {}) {
+export function initUI({ ilhas, pessoa, legenda, meta, abrirLista: aoAbrir, fecharLista: aoFechar, irPara: aoIr } = {}) {
   const html = document.documentElement;
   const $ = (id) => document.getElementById(id);
   const cartao = $('cartao');
@@ -132,9 +132,62 @@ export function initUI({ ilhas, pessoa, legenda, meta, abrirLista: aoAbrir, fech
     cartao.classList.add('visivel');
   }
 
+  /* ---- Dock: anterior / próxima, um ponto por parada, nome da ilha atual ---- */
+  const dockEl = $('dock');
+  const btnAnt = $('dock-ant');
+  const btnProx = $('dock-prox');
+  const elPontos = $('dock-pontos');
+  const elDockNome = $('dock-nome');
+  const elAnuncio = $('dock-anuncio');
+  const pontos = [];
+  let dockAtual = -1;
+  let tAnuncio = 0;
+  if (dockEl && elPontos) {
+    ilhas.forEach((ilha, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dock__ponto';
+      b.setAttribute('aria-label', `${i + 1} de ${ilhas.length}: ${ilha.nome}`);
+      b.setAttribute('aria-current', 'false');
+      b.tabIndex = -1; // só o ponto atual entra na ordem de Tab (as demais paradas: Anterior/Próxima, setas, toque)
+      b.title = ilha.nome;
+      b.addEventListener('click', () => typeof aoIr === 'function' && aoIr(i));
+      li.appendChild(b);
+      elPontos.appendChild(li);
+      pontos.push(b);
+    });
+    btnAnt.addEventListener('click', () => typeof aoIr === 'function' && aoIr('anterior'));
+    btnProx.addEventListener('click', () => typeof aoIr === 'function' && aoIr('proximo'));
+  }
+  /** Atualiza o dock (só escreve no DOM quando a parada muda). */
+  function setParada(i) {
+    if (!dockEl || i === dockAtual || !ilhas[i]) return;
+    if (dockAtual >= 0) {
+      pontos[dockAtual].setAttribute('aria-current', 'false');
+      pontos[dockAtual].tabIndex = -1;
+    }
+    dockAtual = i;
+    pontos[i].setAttribute('aria-current', 'true');
+    pontos[i].tabIndex = 0;
+    const nome = ilhas[i].nome;
+    elDockNome.textContent = `${nome} · ${i + 1} de ${ilhas.length}`;
+    for (const [btn, off, outro] of [[btnAnt, i === 0, btnProx], [btnProx, i === ilhas.length - 1, btnAnt]]) {
+      // Se o botão focado ficar desativado (chegou a uma ponta), o foco passa ao botão oposto.
+      if (off && document.activeElement === btn) outro.focus({ preventScroll: true });
+      btn.disabled = off;
+    }
+    // Anúncio com atraso curto: rolando rápido, só a parada onde o usuário parou é falada.
+    clearTimeout(tAnuncio);
+    tAnuncio = setTimeout(() => {
+      elAnuncio.textContent = `${nome}, ${i + 1} de ${ilhas.length}`;
+    }, 350);
+  }
+  setParada(0);
+
   /* ---- Lista: diálogo (mundo) ou inline (lista) ---- */
   const bloqueaveis = () =>
-    ['mundo', 'legenda', 'cartao', 'btn-lista'].map($).concat([...document.querySelectorAll('.pular')]).filter(Boolean);
+    ['mundo', 'legenda', 'cartao', 'dock', 'btn-lista'].map($).concat([...document.querySelectorAll('.pular')]).filter(Boolean);
   let aberta = false;
   let ultimoFoco = null;
 
@@ -242,5 +295,5 @@ export function initUI({ ilhas, pessoa, legenda, meta, abrirLista: aoAbrir, fech
   ajustarPapel();
   html.dataset.ui = 'pronta';
 
-  return { mostrarCartao, setModo, abrirLista, fecharLista };
+  return { mostrarCartao, setParada, setModo, abrirLista, fecharLista };
 }

@@ -68,3 +68,17 @@ Capturas `arte-*.jpg` (torre, AquaAlerta e Picped, cartão expandido e recolhido
 - AquaAlerta recolhida: poste vermelho e bloco dourado inteiros na tela, bem acima da barra.
 - Texto da lista (nome, linha, detalhes, stack, número) sem divergências com `projetos.js`; console sem erros.
 - Não medido: leitor de tela anunciando a troca do rótulo do botão; Safari/iOS; celular real.
+
+## Navegação sem arrastar (dock, setas, toque na ilha)
+
+Capturas `nav-*.jpg` (dock com o cartão expandido e recolhido, 375x812 e 1440x900). Medido em Chrome headless com SwiftShader (não é celular real):
+
+- Dock: "Anterior" e "Próxima" (64x48 px no celular), um ponto por parada com o atual destacado (`aria-current`), nome da ilha e "n de 10". Anterior some (desativado) na torre e Próxima na última ilha.
+- Pilha de baixo no celular (375x812): cartão, dock (54 px) e botão da lista (44 px), sem sobreposição entre si nem com a legenda. Cartão recolhido: 54 px. No desktop (1440x900): cartão à esquerda, dock no meio e botão da lista à direita, na mesma faixa.
+- A ilha continua inteira à vista: o motor recebe as margens reais da interface (`setInsets`) e centraliza a cena na área livre; vale para o celular (coluna única).
+- Voo: rolagem animada de 600 a 900 ms com easeInOutCubic; sem animação com movimento reduzido (aí a página cai na lista). Voo de 0 a 9: o dock e o cartão mudaram 1 vez cada, a rolagem foi monótona e terminou exatamente na parada; um gesto de toque interrompe o voo e o dock volta a refletir a posição real.
+- Toque (emulação 375x812): Próxima, Anterior, ponto 6 e ilha (Picped, vista ao fundo com o cartão recolhido) levam à parada certa; toque em área vazia não navega; arrastar começando sobre a ilha só rola a página (1083 → 978 px).
+- Teclado: setas ←/→ e PageUp/PageDown trocam de parada; com a lista aberta não fazem nada. Ordem de Tab: pular, "?", botão do cartão, link do repositório (se houver), Anterior, ponto atual, Próxima, "Ver lista de projetos" (só o ponto atual entra no Tab).
+- Anúncio `aria-live="polite"` com "Ilha, n de 10" (com 350 ms de atraso, para rolagens rápidas anunciarem só onde parou). O `aria-live` do cartão foi removido para não falar duas vezes.
+- Sem WebGL ou com movimento reduzido: dock oculto, lista inalterada. Console sem erros; um único contexto WebGL.
+- Não medido: leitor de tela, Safari/iOS, celular real (toque com inércia e fling), clique do mouse numa ilha no desktop (só o toque foi exercitado). Os pontos do dock têm cerca de 17x30 px no celular (abaixo de 44 px; Anterior e Próxima têm 44 px ou mais).

@@ -5,6 +5,7 @@
  * cai na lista de projetos, que é utilizável sozinha.
  */
 import { ILHAS, PESSOA, LEGENDA, META } from './data/projetos.js';
+import { criarNavegacao } from './nav.js';
 
 const html = document.documentElement;
 const canvas = document.getElementById('cena');
@@ -35,7 +36,14 @@ async function iniciar() {
   const { initUI } = await import('./ui/index.js');
   // Com a lista aberta a rolagem fica travada e o 3D não precisa gastar quadros.
   let mundo = null;
+  let nav = null;
   const ui = initUI({
+    irPara: (i) => {
+      if (!nav) return;
+      if (i === 'proximo') nav.proximo();
+      else if (i === 'anterior') nav.anterior();
+      else nav.irPara(i);
+    },
     ilhas: ILHAS,
     pessoa: PESSOA,
     legenda: LEGENDA,
@@ -61,13 +69,43 @@ async function iniciar() {
     const mobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 760;
     const portrait = window.innerHeight > window.innerWidth;
 
+    // Depois de um voo, o cartão só troca quando a câmera chega ao destino (sem piscar as ilhas do caminho).
+    let esperando = null;
+    let tEspera = 0;
+    const limparEspera = () => {
+      esperando = null;
+      clearTimeout(tEspera);
+    };
+    nav = criarNavegacao({
+      n: ILHAS.length,
+      aoIndice: (i) => ui.setParada(i),
+      aoVoo: (voando, i) => {
+        if (voando) {
+          esperando = ILHAS[i].id;
+          clearTimeout(tEspera);
+          tEspera = setTimeout(limparEspera, 3000);
+        } else if (i === null) {
+          limparEspera(); // interrompido pelo usuário
+        }
+      },
+    });
+
     mundo = await createWorld({
       canvas,
       islands: ilhas,
       mobile,
       portrait,
       reducedMotion: false,
-      onFocus: (id) => ui.mostrarCartao(id),
+      onFocus: (id) => {
+        if (esperando) {
+          if (id !== esperando) return;
+          limparEspera();
+        }
+        ui.mostrarCartao(id);
+      },
+      onSelect: (id, i) => {
+        if (i !== nav.indice) nav.irPara(i); // toque na ilha: voa até ela
+      },
       onReady: () => html.classList.add('mundo-pronto'),
       onError: (e) => {
         console.error('[mundo] erro no motor', e);
@@ -82,6 +120,7 @@ async function iniciar() {
       requestAnimationFrame(() => {
         pendente = false;
         mundo.setScroll(progressoDaRolagem());
+        nav.sincronizar(); // ignorado durante um voo
       });
     };
     window.addEventListener('scroll', aoRolar, { passive: true });
@@ -89,6 +128,35 @@ async function iniciar() {
       mundo.resize();
       aoRolar();
     });
+    // Setas e PageUp/PageDown trocam de parada (fora de campos de formulário e com a lista fechada).
+    window.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (html.classList.contains('lista-aberta') || html.classList.contains('sem-mundo')) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('input, select, textarea, [contenteditable=""], [contenteditable="true"]')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nav.proximo();
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') nav.anterior();
+      else return;
+      e.preventDefault();
+    });
+
+    // A cena se centraliza na área que a interface deixa livre (só no layout de celular, em coluna).
+    const celular = window.matchMedia('(max-width: 759px)');
+    const cartaoEl = document.getElementById('cartao');
+    const barraTopo = () => {
+      const l = document.getElementById('legenda');
+      return l ? Math.round(l.getBoundingClientRect().height) : 0;
+    };
+    const ajustarMargens = () => {
+      if (!celular.matches || !cartaoEl) return mundo.setInsets({ top: 0, bottom: 0 });
+      const topo = cartaoEl.getBoundingClientRect().top;
+      mundo.setInsets({ top: Math.min(barraTopo(), 90), bottom: Math.max(0, window.innerHeight - topo) });
+    };
+    if ('ResizeObserver' in window && cartaoEl) new ResizeObserver(ajustarMargens).observe(cartaoEl);
+    celular.addEventListener('change', ajustarMargens);
+    window.addEventListener('resize', ajustarMargens);
+    ajustarMargens();
+
     // Guarda a referência para depuração e para os testes de QA.
     window.__mundo = mundo;
     aoRolar();

@@ -53,8 +53,9 @@ export function createCameraRig(islands) {
       const dist = Math.max(d0, need) * (1 + 0.22 * (1 - portraitK));
       fogScale[i] = dist / d0;
       eyes[i].copy(tgts[i]).addScaledVector(_d, dist);
-      // Alvo mais baixo = ilha mais alta na tela, sobra espaço para o cartão (retrato e paisagem).
-      tgts[i].y -= dist * (0.1 * portraitK + 0.06 * (1 - portraitK));
+      // Paisagem: alvo um pouco mais baixo = ilha mais alta, sobra espaço para o cartão.
+      // Em retrato quem decide é setInsets (margens reais da interface).
+      tgts[i].y -= dist * 0.06 * (1 - portraitK);
     }
   }
 

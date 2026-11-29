@@ -48,6 +48,7 @@ export async function createWorld({
   portrait = false,
   reducedMotion = false,
   onFocus = () => {},
+  onSelect = () => {}, // toque/clique em uma ilha montada: (id, índice)
   onReady = () => {},
   onError = () => {},
   lockQuality = null, // extra (não está no contrato): congela o nível de qualidade (testes)
@@ -171,7 +172,16 @@ export async function createWorld({
   // ---- empurrar/levantar ----
   const fx = reducedMotion
     ? null
-    : createPointerFX({ canvas, camera, data, off, vel, mobile, islands, onDirty: marcarSujo });
+    : createPointerFX({
+        canvas, camera, data, off, vel, mobile, islands, onDirty: marcarSujo,
+        onSelect: (i) => {
+          try {
+            onSelect(islands[i].id, i);
+          } catch (e) {
+            console.error(e);
+          }
+        },
+      });
   canvas.style.touchAction = 'pan-y'; // (só vale se o toque cair no canvas; ver README)
   if (fx) fx.attach();
 
@@ -201,6 +211,16 @@ export async function createWorld({
     rig.layout(aspect);
     camera.fov = rig.fov;
     camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+    aplicarInsets();
+  }
+
+  // Margens cobertas pela interface (px CSS): a cena é deslocada para ficar no centro da área livre.
+  const insets = { top: 0, bottom: 0 };
+  function aplicarInsets() {
+    const s = Math.round((insets.bottom - insets.top) / 2);
+    if (s === 0 || !(cssH > 0)) camera.clearViewOffset();
+    else camera.setViewOffset(cssW, cssH, 0, s, cssW, cssH);
     camera.updateProjectionMatrix();
   }
 
@@ -264,6 +284,7 @@ export async function createWorld({
       D[i] = assembled[i] ? 1 : -1;
       if (fx) {
         fx.act[i] = prog[i] > 0.9 && d < 0.8 ? 1 : 0;
+        fx.sel[i] = prog[i] > 0.6 ? 1 : 0;
         if (prog[i] === 0) fx.reset(i);
       }
     }
@@ -393,6 +414,14 @@ export async function createWorld({
 
   return {
     stops,
+    /** Diz ao motor quanto da tela a interface cobre (topo/base, em px CSS); a cena centraliza no que sobra. */
+    setInsets({ top = 0, bottom = 0 } = {}) {
+      const t = Math.max(0, +top || 0), b = Math.max(0, +bottom || 0);
+      if (t === insets.top && b === insets.bottom) return;
+      insets.top = t;
+      insets.bottom = b;
+      aplicarInsets();
+    },
     setScroll(t) {
       scTarget = Math.min(1, Math.max(0, +t || 0));
       if (primeiroScroll) {
@@ -441,6 +470,13 @@ export async function createWorld({
         renderer.render(scene, camera);
       },
       frames: () => frames,
+      /** Posição (px CSS) do centro da ilha i na tela, para testes de toque. */
+      screenOf(i) {
+        camera.updateMatrixWorld();
+        const [x, y, z] = islands[i].anchor;
+        const v = new _tgt.constructor(x, y + (islands[i].height || 8) * 0.5, z).project(camera);
+        return [Math.round(((v.x + 1) / 2) * cssW), Math.round(((1 - v.y) / 2) * cssH)];
+      },
       camPos: () => [camera.position.x, camera.position.y, camera.position.z],
       maxOff() {
         let m = 0;
