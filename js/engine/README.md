@@ -1,4 +1,4 @@
-# Motor do mundo de blocos (`v2/js/engine`)
+# Motor do mundo de blocos (`js/engine`)
 
 `createWorld({...})` em `index.js` segue o contrato (`stops`, `setScroll`, `resize`, `pause`, `resume`, `dispose`, `getFocusedId`).
 Só usa o núcleo do `three`, importado como `'three'` (importmap). Há ainda um objeto `debug` (testes/QA, fora do contrato) e a opção extra `lockQuality` (congela o nível de qualidade em testes).
