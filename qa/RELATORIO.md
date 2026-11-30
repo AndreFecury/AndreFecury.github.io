@@ -1,5 +1,7 @@
 # Relatório de QA do mundo de blocos (v2)
 
+> **Nota de caminhos:** este relatório foi escrito quando o mundo vivia em `/v2/`. Desde a mudança para a raiz, `v2/qa/` = `qa/`, `v2/index.html` = `index.html` e `v2/js`, `v2/css` = `js`, `css`. Veja o fim do arquivo para as verificações da mudança para a raiz.
+
 Ambiente: Chrome headless no Windows, WebGL por software (SwiftShader), servidor local na porta 8104. **Nada disto roda em GPU nem em celular real**: os tempos de quadro e as notas de desempenho do modo 3D não representam um aparelho de verdade (ver "Não consegui verificar").
 
 ## Resultados
@@ -82,3 +84,15 @@ Capturas `nav-*.jpg` (dock com o cartão expandido e recolhido, 375x812 e 1440x9
 - Anúncio `aria-live="polite"` com "Ilha, n de 10" (com 350 ms de atraso, para rolagens rápidas anunciarem só onde parou). O `aria-live` do cartão foi removido para não falar duas vezes.
 - Sem WebGL ou com movimento reduzido: dock oculto, lista inalterada. Console sem erros; um único contexto WebGL.
 - Não medido: leitor de tela, Safari/iOS, celular real (toque com inércia e fling), clique do mouse numa ilha no desktop (só o toque foi exercitado). Os pontos do dock têm cerca de 17x30 px no celular (abaixo de 44 px; Anterior e Próxima têm 44 px ou mais).
+
+## Mudança: mundo de blocos como página principal
+
+Capturas `home-*.jpg` (mundo em `/`), `classico-*.jpg` (`/classico/`), `404-*.jpg`, `home-semwebgl-1440.jpg` e `home-movimento-reduzido-375.jpg` (1440x900 e 375x812, JPEG com até 75 KB). Medido em Chrome headless com SwiftShader, servidor local (`python -m http.server`; para o 404 usei um servidor que serve `404.html` com status 404, como o GitHub Pages):
+
+- `/`: carrega o mundo (`mundo-pronto`), sem erros de console e sem requisição falha (35 requisições); cartão da torre, dock (Próxima leva à AquaAlerta) e "Ver lista de projetos" funcionam; a lista traz "Ver versão clássica do site" apontando para `classico/`.
+- `/classico/`: DOM do `<body>` renderizado idêntico ao do site anterior (hash igual, 1440 e 375 px), mesmas 16 requisições, sem erros; capturas iguais salvo a posição das partículas do canvas. Diferenças só em metadados: `noindex`, canonical e og:url próprios, favicon `../favicon.svg`, og:image `/classico/assets/img/og.png`.
+- `/v2/` e `/v2`: redirecionam para `/` (meta refresh) e declaram canonical `/`.
+- `/nao-existe` e `/classico/nada`: página 404 com "Voltar ao início" apontando para `/`.
+- Sem WebGL e com movimento reduzido: `sem-mundo`, lista inline com 10 itens, sem rolagem horizontal, dock e botão da lista ocultos.
+- `tools/gerar-estatico.mjs` é idempotente.
+- Não verificado: o comportamento real do GitHub Pages (cache, propagação do redirecionamento, 404 em produção), a imagem de compartilhamento em cada rede social, e a indexação dos buscadores.

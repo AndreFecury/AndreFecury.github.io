@@ -1,5 +1,5 @@
 // Grava no index.html (entre marcadores) a mesma lista e a mesma legenda que o JS gera,
-// para a página funcionar sem JavaScript. Uso: node v2/tools/gerar-estatico.mjs
+// para a página funcionar sem JavaScript. Uso: node tools/gerar-estatico.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';

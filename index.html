@@ -2,257 +2,112 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>André Fecury · Software Quality, Engineering, Automation</title>
-  <meta name="description" content="Portfólio de André Fecury: estudante de Ciência da Computação na UNIP e estagiário de qualidade de software no SIDIA, em Manaus. Testes, automação com Python, validação de firmware e desenvolvimento." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>André Fecury · Portfólio em mundo de blocos 3D</title>
+  <meta name="description" content="Portfólio de André Fecury em um mundo de blocos 3D: uma torre de experiência e ilhas de projetos sobre o rio. Software Quality, Engineering, Automation. Manaus, AM." />
   <meta name="author" content="André Luiz Sales Fecury Filho" />
   <meta name="theme-color" content="#07090C" />
   <link rel="canonical" href="https://andrefecury.github.io/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:title" content="André Fecury · Software Quality, Engineering, Automation" />
-  <meta property="og:description" content="Entre qualidade de software, automação e desenvolvimento. Manaus, AM." />
+  <meta property="og:title" content="André Fecury · Portfólio em mundo de blocos 3D" />
+  <meta property="og:description" content="Portfólio em um mundo de blocos 3D: uma torre de experiência e ilhas de projetos sobre o rio. Manaus, AM." />
   <meta property="og:url" content="https://andrefecury.github.io/" />
-  <meta property="og:image" content="https://andrefecury.github.io/assets/img/og.png" />
+  <meta property="og:image" content="https://andrefecury.github.io/img/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="André Fecury · Portfólio em mundo de blocos 3D" />
+  <meta name="twitter:description" content="Portfólio em um mundo de blocos 3D: uma torre de experiência e ilhas de projetos sobre o rio. Manaus, AM." />
+  <meta name="twitter:image" content="https://andrefecury.github.io/img/og.jpg" />
+  <script>
+    /* Marca que há JS; sem movimento reduzido o mundo 3D pode iniciar, senão cai na lista. */
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('sem-mundo');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="css/ui.css" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"André Luiz Sales Fecury Filho","alternateName":"André Fecury",
-   "url":"https://andrefecury.github.io/","jobTitle":"Software QA & Test Engineer Intern",
+   "url":"https://andrefecury.github.io/","jobTitle":"Estagiário de Desenvolvimento de Testes (FOTA/FUS)",
    "worksFor":{"@type":"Organization","name":"SIDIA Instituto de Ciência e Tecnologia"},
    "alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade Paulista (UNIP)"},
    "address":{"@type":"PostalAddress","addressLocality":"Manaus","addressRegion":"AM","addressCountry":"BR"},
    "sameAs":["https://github.com/AndreFecury","https://www.linkedin.com/in/andr%C3%A9-fecury-54a583313"]}
   </script>
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <div class="progress" aria-hidden="true"><span></span></div>
+  <a class="pular" href="#lista-projetos">Pular para a lista de projetos</a>
 
-  <header class="nav" data-nav>
-    <a class="nav__brand" href="#inicio">AF<span aria-hidden="true">.</span><span class="sr"> André Fecury, início</span></a>
-    <nav aria-label="Capítulos">
-      <ul class="nav__links" id="menu">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#tecnologias">Tecnologias</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#trajetoria">Trajetória</a></li>
-        <li><a href="#github">GitHub</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </nav>
-    <div class="nav__actions">
-      <button class="btn-term" type="button" data-open-terminal aria-haspopup="dialog"><span aria-hidden="true">&gt;_</span> terminal</button>
-      <button class="nav__toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
-        <span></span><span></span>
-      </button>
-    </div>
+  <header id="legenda" class="legenda" aria-label="Legenda do mundo">
+    <p class="legenda__marca">AF<span aria-hidden="true">.</span><span class="sr"> André Fecury</span></p>
+    <button id="btn-legenda" class="legenda__botao" type="button" aria-expanded="false" aria-controls="legenda-lista">
+      <span aria-hidden="true">?</span><span class="sr">Legenda do mundo</span>
+    </button>
+    <ul id="legenda-lista" class="legenda__lista" aria-label="Legenda" data-hash="1gp4w3z">
+<!-- ESTATICO:legenda -->
+<li class="leg-item"><span class="leg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><rect class="i-pedra-l" x="7" y="7" width="10" height="15"/><rect class="i-pedra-r" x="13" y="7" width="4" height="15"/><rect class="i-ouro-t" x="6" y="3" width="12" height="4"/><rect class="i-janela" x="10.5" y="11" width="3" height="3"/></svg></span><span>Torre: experiência profissional</span></li><li class="leg-item"><span class="leg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-grama" points="12,4 22,9.5 12,15 2,9.5"/><polygon class="i-terra-l" points="2,9.5 12,15 12,21 2,15.5"/><polygon class="i-terra-r" points="22,9.5 12,15 12,21 22,15.5"/></svg></span><span>Ilha: projeto</span></li><li class="leg-item"><span class="leg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-pedra-t" points="6,3 11,5.5 6,8 1,5.5"/><polygon class="i-pedra-t" points="13,9 19,12 13,15 7,12"/><polygon class="i-pedra-t" points="19,16 23,18 19,20 15,18"/></svg></span><span>Ponte de pedra: ordem do caminho</span></li><li class="leg-item"><span class="leg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span>Bloco dourado: prova ou número</span></li><li class="leg-item"><span class="leg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><path class="i-agua" d="M2 8c3-3 5 3 8 0s5 3 8 0 3 1 4 0" /><path class="i-agua" d="M2 14c3-3 5 3 8 0s5 3 8 0 3 1 4 0"/><path class="i-agua i-agua-2" d="M2 20c3-3 5 3 8 0s5 3 8 0 3 1 4 0"/></svg></span><span>Água: o rio</span></li>
+<!-- /ESTATICO:legenda -->
+    </ul>
   </header>
 
-  <main id="conteudo">
-    <!-- 01 · INTRODUÇÃO -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <canvas class="hero__waters" aria-hidden="true"></canvas>
-      <div class="hero__veil" aria-hidden="true"></div>
-      <div class="hero__inner">
-        <p class="kicker" data-hero-item><span class="dot" aria-hidden="true"></span> 3°08′S · 60°01′W · Manaus, Amazonas, Brasil</p>
-        <h1 id="hero-titulo" class="hero__name">
-          <span class="line"><span class="word" data-hero-word>André</span></span>
-          <span class="line"><span class="word word--italic" data-hero-word>Fecury</span></span>
-        </h1>
-        <p class="hero__role" data-hero-item>
-          <span>Software Quality</span><i aria-hidden="true">/</i><span>Engineering</span><i aria-hidden="true">/</i><span>Automation</span><i aria-hidden="true">/</i><span>Development</span>
-        </p>
-        <p class="hero__lede" data-hero-item>Transformando problemas complexos em soluções inteligentes.</p>
-        <p class="hero__sub" data-hero-item>Entre engenharia de software, qualidade, automação e desenvolvimento, construo soluções que conectam tecnologia e propósito.</p>
-        <div class="hero__cta" data-hero-item>
-          <a class="btn btn--solid" href="#projetos">Ver projetos</a>
-          <a class="btn btn--ghost" href="#trajetoria">Minha trajetória</a>
-        </div>
-        <ul class="hero__social" data-hero-item aria-label="Redes">
-          <li><a href="https://github.com/AndreFecury" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.linkedin.com/in/andr%C3%A9-fecury-54a583313" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </div>
-      <div class="hero__legend" aria-hidden="true">
-        <span>Rio Negro</span><span class="hero__legend-line"></span><span>Solimões</span>
-      </div>
-      <a class="scroll-cue" href="#sobre" aria-label="Rolar para o capítulo Sobre"><span></span></a>
-    </section>
+  <div id="mundo">
+    <div class="palco"><canvas id="cena" aria-hidden="true"></canvas></div>
+    <h1 class="sr">André Fecury: portfólio em um mundo de blocos. Role a página para percorrer a torre e as ilhas; a lista de projetos tem o mesmo conteúdo em texto.</h1>
+    <div id="rolagem"></div>
+  </div>
 
-    <!-- 02 · SOBRE -->
-    <section class="chapter about" id="sobre" aria-labelledby="sobre-titulo">
-      <header class="chapter__head">
-        <span class="chapter__num">01</span>
-        <span class="chapter__label">Sobre</span>
-      </header>
-      <div class="about__grid">
-        <h2 id="sobre-titulo" class="statement" data-words>Duas águas, um curso só. Gosto de juntar mundos diferentes: a precisão da qualidade de software com a vontade de construir.</h2>
-        <div class="about__text">
-          <p data-reveal>Estudo <strong>Ciência da Computação na UNIP</strong>, em Manaus, e trabalho com <strong>qualidade de software no SIDIA</strong>, instituto de pesquisa e desenvolvimento que cria tecnologia para a Samsung.</p>
-          <p data-reveal>No dia a dia, valido atualizações de firmware, investigo falhas a partir de logs e escrevo automações em Python. Fora do estágio, levo esse cuidado para os meus projetos: apps Android e Flutter, APIs, jogos e, agora, inteligência artificial.</p>
-          <dl class="facts" data-reveal>
-            <div><dt>Curso</dt><dd>Ciência da Computação · UNIP</dd></div>
-            <div><dt>Período</dt><dd>4º de 8 semestres</dd></div>
-            <div><dt>Hoje</dt><dd>Estágio no SIDIA</dd></div>
-            <div><dt>Foco</dt><dd>Qualidade, automação e desenvolvimento</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
+  <aside id="cartao" class="cartao" role="region" aria-label="Detalhes da ilha em foco" tabindex="-1"></aside>
 
-    <!-- 03 · EXPERIÊNCIA -->
-    <section class="chapter exp" id="experiencia" aria-labelledby="exp-titulo">
-      <div class="exp__pin">
-        <div class="exp__side">
-          <header class="chapter__head">
-            <span class="chapter__num">02</span>
-            <span class="chapter__label">Engenharia · Experiência</span>
-          </header>
-          <h2 id="exp-titulo" class="exp__title">SIDIA</h2>
-          <p class="exp__org">Instituto de Ciência e Tecnologia</p>
-          <p class="exp__role"><span data-field="cargo">Software QA &amp; Test Engineer Intern</span> · desde jun 2026</p>
-          <ol class="exp__index" aria-hidden="true"></ol>
-          <p class="exp__note">Descrevo áreas de atuação, sem informações internas ou confidenciais.</p>
-        </div>
-        <ol class="exp__areas" aria-label="Áreas de atuação"></ol>
-      </div>
-    </section>
-
-    <!-- 04 · TECNOLOGIAS -->
-    <section class="chapter skills" id="tecnologias" aria-labelledby="skills-titulo">
-      <header class="chapter__head">
-        <span class="chapter__num">03</span>
-        <span class="chapter__label">Tecnologia</span>
-      </header>
-      <h2 id="skills-titulo" class="section-title" data-words>Ferramentas que uso, e onde uso cada uma.</h2>
-      <p class="skills__legend" data-reveal>
-        Sem barras de nível: cada tecnologia mostra o contexto em que eu realmente a usei.
-        <span class="ctx ctx--pro">profissional</span>
-        <span class="ctx ctx--proj">em projetos</span>
-        <span class="ctx ctx--acad">acadêmico</span>
-        <span class="ctx ctx--exp">explorando</span>
-      </p>
-      <div class="skills__grid"></div>
-    </section>
-
-    <!-- 05 · PROJETOS -->
-    <section class="chapter works" id="projetos" aria-labelledby="works-titulo">
-      <div class="works__pin">
-        <header class="works__head">
-          <div class="chapter__head">
-            <span class="chapter__num">04</span>
-            <span class="chapter__label">Projetos selecionados</span>
-          </div>
-          <h2 id="works-titulo" class="section-title">O que eu já construí.</h2>
-          <p class="works__hint"><span aria-hidden="true">←→</span> role para percorrer · clique para ver o estudo de caso</p>
-        </header>
-        <div class="works__viewport">
-          <ul class="works__track" aria-label="Projetos em destaque"></ul>
-        </div>
-      </div>
-      <div class="index">
-        <div class="index__bar">
-          <h3 class="index__title">Todos os projetos</h3>
-          <div class="filters" role="group" aria-label="Filtrar projetos"></div>
-        </div>
-        <ul class="index__list" aria-live="polite"></ul>
-      </div>
-    </section>
-
-    <!-- 06 · TRAJETÓRIA -->
-    <section class="chapter journey" id="trajetoria" aria-labelledby="journey-titulo">
-      <header class="chapter__head">
-        <span class="chapter__num">05</span>
-        <span class="chapter__label">Trajetória</span>
-      </header>
-      <h2 id="journey-titulo" class="section-title" data-words>Rio acima, um projeto de cada vez.</h2>
-      <div class="journey__wrap">
-        <div class="journey__line" aria-hidden="true"><span></span></div>
-        <ol class="journey__list"></ol>
-      </div>
-    </section>
-
-    <!-- 07 · GITHUB -->
-    <section class="chapter gh" id="github" aria-labelledby="gh-titulo">
-      <header class="chapter__head">
-        <span class="chapter__num">06</span>
-        <span class="chapter__label">GitHub · Código aberto</span>
-      </header>
-      <div class="gh__top">
-        <h2 id="gh-titulo" class="section-title" data-words>O código está aberto.</h2>
-        <a class="btn btn--ghost" href="https://github.com/AndreFecury" target="_blank" rel="noopener">github.com/AndreFecury <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="gh__stats" aria-live="polite">
-        <div class="stat"><span class="stat__n" data-gh="repos">10</span><span class="stat__l">repositórios públicos</span></div>
-        <div class="stat"><span class="stat__n" data-gh="langs">—</span><span class="stat__l">linguagens</span></div>
-        <div class="stat"><span class="stat__n" data-gh="last">—</span><span class="stat__l">último push</span></div>
-      </div>
-      <div class="gh__langs" aria-label="Linguagens principais dos repositórios"></div>
-      <ul class="gh__repos"></ul>
-      <p class="gh__source" data-gh="source"></p>
-    </section>
-
-    <!-- 08 · CONTATO -->
-    <section class="chapter connect" id="contato" aria-labelledby="connect-titulo">
-      <div class="connect__waters" aria-hidden="true"></div>
-      <header class="chapter__head">
-        <span class="chapter__num">07</span>
-        <span class="chapter__label">Vamos conversar</span>
-      </header>
-      <h2 id="connect-titulo" class="connect__title" data-words>Vamos construir algo extraordinário?</h2>
-      <div class="connect__mail">
-        <a class="connect__email" href="mailto:fecury.andre5@gmail.com">fecury.andre5@gmail.com</a>
-        <button class="btn btn--solid" type="button" data-copy="fecury.andre5@gmail.com">Copiar e-mail</button>
-        <span class="toast" role="status" aria-live="polite"></span>
-      </div>
-      <ul class="connect__links">
-        <li><a href="https://github.com/AndreFecury" target="_blank" rel="noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.linkedin.com/in/andr%C3%A9-fecury-54a583313" target="_blank" rel="noopener"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="mailto:fecury.andre5@gmail.com"><span>E-mail</span><span aria-hidden="true">↗</span></a></li>
-      </ul>
-      <footer class="foot">
-        <span>André Luiz Sales Fecury Filho</span>
-        <span>Manaus, Amazonas, Brasil</span>
-        <span>© 2026</span>
-      </footer>
-    </section>
-  </main>
-
-  <!-- Estudo de caso (modal) -->
-  <dialog class="case" aria-labelledby="case-title">
-    <div class="case__inner">
-      <button class="case__close" type="button" data-close aria-label="Fechar estudo de caso">Fechar <span aria-hidden="true">×</span></button>
-      <div class="case__body"></div>
+  <nav id="dock" class="dock" aria-label="Navegação entre projetos">
+    <button id="dock-ant" class="dock__nav" type="button" aria-label="Projeto anterior">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+      <span class="dock__rot">Anterior</span>
+    </button>
+    <div class="dock__centro">
+      <p id="dock-nome" class="dock__nome"></p>
+      <ol id="dock-pontos" class="dock__pontos"></ol>
     </div>
-  </dialog>
+    <button id="dock-prox" class="dock__nav" type="button" aria-label="Próximo projeto">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+      <span class="dock__rot">Próxima</span>
+    </button>
+    <p id="dock-anuncio" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+  </nav>
 
-  <!-- Terminal interativo (opcional) -->
-  <dialog class="term" aria-label="Terminal interativo">
-    <div class="term__bar">
-      <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>andre@manaus: ~</span>
-      <button type="button" data-close aria-label="Fechar terminal">×</button>
+  <button id="btn-lista" class="btn-lista" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="lista-projetos">Ver lista de projetos</button>
+
+  <div id="lista-projetos" class="lista" role="dialog" aria-modal="true" aria-labelledby="lista-titulo">
+    <div class="lista__papel">
+      <button id="lista-fechar" class="lista__fechar" type="button">Fechar lista</button>
+      <div id="lista-conteudo" data-hash="wx8r67">
+<!-- ESTATICO:lista -->
+<header class="lista__cab"><h1 class="lista__titulo" id="lista-titulo" tabindex="-1">André Fecury</h1><p class="lista__sub">Software Quality, Engineering, Automation</p><p class="lista__resumo">Estudante de Ciência da Computação na UNIP (Manaus) e Estagiário de Desenvolvimento de Testes (FOTA/FUS) no SIDIA.</p><p class="lista__local">Manaus, AM</p><nav class="lista__nav" aria-label="Seções da lista"><ul><li><a href="#lista-experiencia">Experiência</a></li><li><a href="#lista-projetos-h">Projetos</a></li><li><a href="#lista-faculdade">Faculdade</a></li><li><a href="#lista-contato">Contato</a></li></ul></nav></header><section class="lista__sec" aria-labelledby="lista-experiencia"><h2 class="lista__h2" id="lista-experiencia">Experiência</h2><article class="item" id="item-sidia"><h3 class="item__nome">SIDIA</h3><p class="item__linha">Estágio em desenvolvimento de testes de firmware FOTA/FUS: automação de testes em Python e análise de logs.</p><ul class="detalhes"><li>Cargo: Estagiário de Desenvolvimento de Testes (FOTA/FUS), no SIDIA, Instituto de Ciência e Tecnologia.</li><li>Validação de atualizações de firmware FOTA e FUS: integridade, instalação e comportamento do aparelho depois de cada atualização.</li><li>Scripts em Python que executam rotinas repetitivas de teste e coletam resultados.</li><li>Investigação de falhas a partir dos logs do sistema para isolar a causa raiz.</li><li>Testes funcionais e de regressão, em times ágeis (Scrum).</li></ul><ul class="chips" aria-label="Tecnologias"><li>FOTA</li><li>FUS</li><li>Python</li><li>Análise de logs</li><li>Scrum</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">jun 2026</strong> <span class="numero__rotulo">início do estágio</span></span></p></article></section><section class="lista__sec" aria-labelledby="lista-projetos-h"><h2 class="lista__h2" id="lista-projetos-h">Projetos</h2><article class="item" id="item-aqualerta"><h3 class="item__nome">AquaAlerta</h3><p class="item__linha">App Android que acompanha o nível dos rios, a chuva e a qualidade do ar na Amazônia e avisa no celular quando há risco.</p><ul class="detalhes"><li>Avisa quando há risco de cheia, de alagamento ou de ar ruim.</li><li>Índice de qualidade do ar IQAr (Conama 506/2024), com medição de sensores locais e, quando falta sensor, estimativa de modelo claramente marcada.</li><li>Quando o sensor para, o cartão mostra &quot;sem medição&quot; e a hora da última leitura, em vez de um número velho.</li><li>Fase alfa: os avisos são automáticos e não substituem a Defesa Civil.</li></ul><ul class="chips" aria-label="Tecnologias"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>PostgreSQL</li><li>PostGIS</li><li>Edge Functions (Deno)</li><li>Firebase Cloud Messaging</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">29</strong> <span class="numero__rotulo">migrações SQL versionadas</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/Aqualerta" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de AquaAlerta (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article><article class="item" id="item-picped"><h3 class="item__nome">Picped</h3><p class="item__linha">Comparador colaborativo de preços de supermercados em Manaus: API FastAPI com PostgreSQL e app Flutter.</p><ul class="detalhes"><li>O registro de preço só é aceito se o GPS mostrar a pessoa dentro do raio do mercado.</li><li>Compara o preço de um produto entre lojas e o total da lista de compras em cada mercado.</li><li>Projeto em equipe (PSICODE, UNIP Manaus), com a API escrita sem geradores de CRUD e sem ORM &quot;mágico&quot;, segundo o README.</li></ul><ul class="chips" aria-label="Tecnologias"><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL 16</li><li>Flutter</li><li>Docker</li><li>Pytest</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">135</strong> <span class="numero__rotulo">testes (Pytest + HTTPX)</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/Picped" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de Picped (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article><article class="item" id="item-qracesso"><h3 class="item__nome">QR Acesso</h3><p class="item__linha">O QR Code da catraca da faculdade em tela cheia assim que você abre o app. Sem login, sem menus e sem internet.</p><ul class="detalhes"><li>Importa o print da carteirinha e recorta o QR Code com o ML Kit, offline.</li><li>Tudo fica no aparelho: sem servidor, sem conta, sem anúncios e sem analytics.</li><li>Nenhuma permissão perigosa no manifesto.</li></ul><ul class="chips" aria-label="Tecnologias"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>ML Kit</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">Android 8.0+</strong> <span class="numero__rotulo">versão mínima (minSdk 26)</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/QR-Acesso" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de QR Acesso (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article><article class="item" id="item-cubo"><h3 class="item__nome">Cubo Mágico 3D</h3><p class="item__linha">Cubo mágico 3x3 totalmente interativo em 3D, para celulares Android.</p><ul class="detalhes"><li>O usuário manipula o cubo em tempo real com toques na tela.</li><li>Reproduz os movimentos de um cubo físico.</li></ul><ul class="chips" aria-label="Tecnologias"><li>Java</li><li>Android</li><li>Android Studio</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">3×3</strong> <span class="numero__rotulo">cubo girado com toques</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/Cubo-Magico-3D" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de Cubo Mágico 3D (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article><article class="item" id="item-jogo"><h3 class="item__nome">Jogo de Terror 3D</h3><p class="item__linha">Jogo de terror em primeira pessoa feito na Unity com C#.</p><ul class="detalhes"><li>Você é um repórter que investiga desaparecimentos perto de uma mansão abandonada, numa floresta escura.</li><li>Monstro com IA que patrulha com NavMesh, tem campo de visão e persegue o jogador.</li><li>Projeto final em grupo do curso de desenvolvimento de jogos do CETAM.</li></ul><ul class="chips" aria-label="Tecnologias"><li>Unity 2019.3</li><li>C#</li><li>NavMesh</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">2019.3.15f1</strong> <span class="numero__rotulo">versão da Unity</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/Jogo-de-Terror-3D" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de Jogo de Terror 3D (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article></section><section class="lista__sec" aria-labelledby="lista-faculdade"><h2 class="lista__h2" id="lista-faculdade">Arquipélago da Faculdade</h2><article class="item" id="item-bd_poo"><h3 class="item__nome">BD_POO</h3><p class="item__linha">Exercícios de Banco de Dados e POO em Python: CRUD com SQLite, PostgreSQL com Docker e um sistema de notas orientado a objetos.</p><ul class="detalhes"><li>Atividades das disciplinas de Banco de Dados e Programação Orientada a Objetos.</li></ul><ul class="chips" aria-label="Tecnologias"><li>Python</li><li>SQLite</li><li>PostgreSQL 16</li><li>Docker</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">PostgreSQL 16</strong> <span class="numero__rotulo">com Docker e pgAdmin</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/BD_POO" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de BD_POO (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article><article class="item" id="item-aes_python"><h3 class="item__nome">AES-python</h3><p class="item__linha">Criptografia simétrica AES-256 em modo CBC, com menu interativo no terminal. APS da UNIP.</p><ul class="detalhes"><li>Projeto com fins acadêmicos, não indicado para produção (segundo o próprio README).</li></ul><ul class="chips" aria-label="Tecnologias"><li>Python</li><li>PyCryptodome</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">256 bits</strong> <span class="numero__rotulo">chave AES (32 bytes)</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/AES-python" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de AES-python (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article><article class="item" id="item-questionario_c"><h3 class="item__nome">questionario-c</h3><p class="item__linha">Três programas em C que parecem aplicativos de verdade, rodando direto no terminal do Windows.</p><ul class="detalhes"><li>Mouse, cores de 24 bits, layout responsivo e nenhuma dependência.</li></ul><ul class="chips" aria-label="Tecnologias"><li>C99</li><li>Windows Terminal</li><li>GCC / MinGW</li></ul><p class="numero"><span class="numero__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false" aria-hidden="true"><polygon class="i-ouro-t" points="12,2.5 21,7.5 12,12.5 3,7.5"/><polygon class="i-ouro-l" points="3,7.5 12,12.5 12,22 3,17"/><polygon class="i-ouro-r" points="21,7.5 12,12.5 12,22 21,17"/></svg></span><span class="numero__txt"><span class="sr">Número verificável: </span><strong class="numero__valor">3</strong> <span class="numero__rotulo">programas em C no terminal</span></span></p><a class="link-repo" href="https://github.com/AndreFecury/questionario-c" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de questionario-c (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article><article class="item" id="item-faculdade_cc"><h3 class="item__nome">Faculdade-CC</h3><p class="item__linha">Exercícios, atividades e projetos das disciplinas do curso de Ciência da Computação (UNIP, Manaus).</p><ul class="detalhes"><li>Organizado por disciplina, com instruções para rodar cada parte.</li></ul><ul class="chips" aria-label="Tecnologias"><li>Java</li><li>C</li><li>Python</li><li>HTML/CSS</li><li>Spring Boot</li><li>Docker</li></ul><a class="link-repo" href="https://github.com/AndreFecury/Faculdade-CC" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr"> de Faculdade-CC (abre em nova aba)</span><span aria-hidden="true"> ↗</span></a></article></section><section class="lista__sec" aria-labelledby="lista-contato"><h2 class="lista__h2" id="lista-contato">Contato</h2><ul class="contato"><li><a href="https://github.com/AndreFecury" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (abre em nova aba)</span></a></li><li><a href="https://www.linkedin.com/in/andr%C3%A9-fecury-54a583313" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (abre em nova aba)</span></a></li><li><a href="mailto:fecury.andre5@gmail.com">fecury.andre5@gmail.com</a></li></ul></section>
+<!-- /ESTATICO:lista -->
+      </div>
+      <p class="lista__rodape"><a href="classico/">Ver versão clássica do site</a></p>
     </div>
-    <div class="term__out" role="log" aria-live="polite"></div>
-    <form class="term__form">
-      <label for="term-in"><span aria-hidden="true">$</span><span class="sr">Comando</span></label>
-      <input id="term-in" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" />
-    </form>
-    <div class="term__hints" aria-label="Atalhos de comando"></div>
-  </dialog>
+  </div>
 
-  <noscript><p class="noscript">Algumas seções usam JavaScript. Os projetos também estão em <a href="https://github.com/AndreFecury">github.com/AndreFecury</a>.</p></noscript>
+  <noscript>
+    <p class="aviso-noscript">O mundo de blocos precisa de JavaScript. A lista de projetos abaixo tem todo o conteúdo em texto.</p>
+  </noscript>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script>
+    /* Rede de segurança: se a interface não iniciar em 8 s (módulo falhou), mostra a lista inline. */
+    setTimeout(function () {
+      if (!document.documentElement.dataset.ui) document.documentElement.classList.add('sem-mundo');
+    }, 8000);
+  </script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

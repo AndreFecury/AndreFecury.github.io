@@ -199,8 +199,8 @@ export const LEGENDA = [
 ];
 
 export const META = {
-  titulo: 'André Fecury · Mundo de blocos',
+  titulo: 'André Fecury · Portfólio em mundo de blocos 3D',
   descricao:
     'Portfólio de André Fecury em um mundo de blocos 3D: uma torre de experiência e ilhas de projetos sobre o rio. Software Quality, Engineering, Automation. Manaus, AM.',
-  url: 'https://andrefecury.github.io/v2/',
+  url: 'https://andrefecury.github.io/',
 };
