@@ -16,9 +16,9 @@ export const PESSOA = {
   linkedin: 'https://www.linkedin.com/in/andr%C3%A9-fecury-54a583313',
   // Mesmo e-mail que o site atual (v1) já exibe.
   email: 'fecury.andre5@gmail.com',
-  titulo: 'Software Quality, Engineering, Automation',
+  titulo: 'Desenvolvedor Android e backend · Kotlin, Java/Spring, Flutter',
   resumo:
-    'Estudante de Ciência da Computação na UNIP (Manaus) e Estagiário de Desenvolvimento de Testes (FOTA/FUS) no SIDIA.',
+    'Estudante de Ciência da Computação na UNIP (Manaus). Desenvolvo apps Android e backends. Estagiário de QA de software no Sidia (Samsung): validação de firmware Android, análise de logs e automação de testes em Python.',
 };
 
 /**
@@ -31,35 +31,17 @@ export const PESSOA = {
  */
 export const ILHAS = [
   {
-    id: 'sidia',
-    ordem: 0,
-    tipo: 'torre',
-    nome: 'SIDIA',
-    linha:
-      'Estágio em desenvolvimento de testes de firmware FOTA/FUS: automação de testes em Python e análise de logs.',
-    stack: ['FOTA', 'FUS', 'Python', 'Análise de logs', 'Scrum'],
-    numero: { valor: 'jun 2026', rotulo: 'início do estágio', fonte: 'site atual (data.js, experiencia.inicio)' },
-    repo: null,
-    detalhes: [
-      'Cargo: Estagiário de Desenvolvimento de Testes (FOTA/FUS), no SIDIA, Instituto de Ciência e Tecnologia.',
-      'Validação de atualizações de firmware FOTA e FUS: integridade, instalação e comportamento do aparelho depois de cada atualização.',
-      'Scripts em Python que executam rotinas repetitivas de teste e coletam resultados.',
-      'Investigação de falhas a partir dos logs do sistema para isolar a causa raiz.',
-      'Testes funcionais e de regressão, em times ágeis (Scrum).',
-    ],
-    acento: '#d4a85a',
-  },
-  {
     id: 'aqualerta',
-    ordem: 1,
+    ordem: 0,
     tipo: 'ilha',
     nome: 'AquaAlerta',
     linha:
       'App Android que acompanha o nível dos rios, a chuva e a qualidade do ar na Amazônia e avisa no celular quando há risco.',
     stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'PostGIS', 'Edge Functions (Deno)', 'Firebase Cloud Messaging'],
-    numero: { valor: '29', rotulo: 'migrações SQL versionadas', fonte: 'README Aqualerta, seção Banco de dados' },
+    numero: { valor: '222', rotulo: 'testes em Dart (e 36 suítes de teste SQL)', fonte: 'README Aqualerta, seção Testes' },
     repo: 'https://github.com/AndreFecury/Aqualerta',
     detalhes: [
+      'Projeto em equipe da faculdade, no qual sou o desenvolvedor principal.',
       'Avisa quando há risco de cheia, de alagamento ou de ar ruim.',
       'Índice de qualidade do ar IQAr (Conama 506/2024), com medição de sensores locais e, quando falta sensor, estimativa de modelo claramente marcada.',
       'Quando o sensor para, o cartão mostra "sem medição" e a hora da última leitura, em vez de um número velho.',
@@ -68,25 +50,8 @@ export const ILHAS = [
     acento: '#5e9cc4',
   },
   {
-    id: 'picped',
-    ordem: 2,
-    tipo: 'ilha',
-    nome: 'Picped',
-    linha:
-      'Comparador colaborativo de preços de supermercados em Manaus: API FastAPI com PostgreSQL e app Flutter.',
-    stack: ['Python 3.12', 'FastAPI', 'PostgreSQL 16', 'Flutter', 'Docker', 'Pytest'],
-    numero: { valor: '135', rotulo: 'testes (Pytest + HTTPX)', fonte: 'README Picped, seção Testes e CI' },
-    repo: 'https://github.com/AndreFecury/Picped',
-    detalhes: [
-      'O registro de preço só é aceito se o GPS mostrar a pessoa dentro do raio do mercado.',
-      'Compara o preço de um produto entre lojas e o total da lista de compras em cada mercado.',
-      'Projeto em equipe (PSICODE, UNIP Manaus), com a API escrita sem geradores de CRUD e sem ORM "mágico", segundo o README.',
-    ],
-    acento: '#e08a3c',
-  },
-  {
     id: 'qracesso',
-    ordem: 3,
+    ordem: 1,
     tipo: 'ilha',
     nome: 'QR Acesso',
     linha:
@@ -102,12 +67,46 @@ export const ILHAS = [
     acento: '#8b919a',
   },
   {
+    id: 'bookmind',
+    ordem: 2,
+    tipo: 'ilha',
+    nome: 'BookMind AI',
+    linha:
+      'Leitor de livros com inteligência artificial: selecione um trecho e peça uma explicação, com citação verificável do próprio livro. Em criação.',
+    stack: ['React Native', 'Node', 'PostgreSQL', 'pgvector'],
+    numero: null, // em criação: nenhum número a afirmar ainda
+    repo: null, // repositório privado por enquanto
+    detalhes: [
+      'Importa um livro, permite ler, selecionar um trecho e pedir "Explicar".',
+      'A explicação cita o trecho do livro; as citações são resolvidas pelo servidor, o modelo não inventa a página.',
+      'Em criação: ainda sem versão publicada.',
+    ],
+    acento: '#7a5bc7',
+  },
+  {
+    id: 'picped',
+    ordem: 3,
+    tipo: 'equipe',
+    nome: 'Picped',
+    linha:
+      'Comparador colaborativo de preços de supermercados em Manaus: API FastAPI com PostgreSQL e app Flutter.',
+    stack: ['Python 3.12', 'FastAPI', 'PostgreSQL 16', 'Flutter', 'Docker', 'Pytest'],
+    numero: { valor: '135', rotulo: 'testes (Pytest + HTTPX)', fonte: 'README Picped, seção Testes e CI' },
+    repo: 'https://github.com/AndreFecury/Picped',
+    detalhes: [
+      'O registro de preço só é aceito se o GPS mostrar a pessoa dentro do raio do mercado.',
+      'Compara o preço de um produto entre lojas e o total da lista de compras em cada mercado.',
+      'Projeto em equipe (PSICODE, UNIP Manaus), com a API escrita sem geradores de CRUD e sem ORM "mágico", segundo o README.',
+    ],
+    acento: '#e08a3c',
+  },
+  {
     id: 'cubo',
     ordem: 4,
-    tipo: 'ilha',
+    tipo: 'primeiro',
     nome: 'Cubo Mágico 3D',
-    linha: 'Cubo mágico 3x3 totalmente interativo em 3D, para celulares Android.',
-    stack: ['Java', 'Android', 'Android Studio'],
+    linha: 'Cubo mágico 3x3 totalmente interativo em 3D, para celulares Android, feito no MIT App Inventor.',
+    stack: ['MIT App Inventor', 'Android'],
     numero: { valor: '3×3', rotulo: 'cubo girado com toques', fonte: 'README Cubo-Magico-3D, seção Sobre' },
     repo: 'https://github.com/AndreFecury/Cubo-Magico-3D',
     detalhes: [
@@ -119,7 +118,7 @@ export const ILHAS = [
   {
     id: 'jogo',
     ordem: 5,
-    tipo: 'ilha',
+    tipo: 'primeiro',
     nome: 'Jogo de Terror 3D',
     linha: 'Jogo de terror em primeira pessoa feito na Unity com C#.',
     stack: ['Unity 2019.3', 'C#', 'NavMesh'],
@@ -186,12 +185,31 @@ export const ILHAS = [
     detalhes: ['Organizado por disciplina, com instruções para rodar cada parte.'],
     acento: '#b9b1a1',
   },
+  {
+    id: 'sidia',
+    ordem: 10,
+    tipo: 'torre',
+    nome: 'SIDIA',
+    linha:
+      'Estagiário de QA de software: validação de firmware Android, análise de logs e automação de testes em Python.',
+    stack: ['QA', 'Firmware Android', 'Python', 'Análise de logs', 'Scrum'],
+    numero: { valor: 'jun 2026', rotulo: 'início do estágio', fonte: 'site atual (data.js, experiencia.inicio)' },
+    repo: null,
+    detalhes: [
+      'Cargo: Estagiário de QA de software (testes FOTA/FUS), no SIDIA, Instituto de Ciência e Tecnologia, que desenvolve tecnologia para a Samsung.',
+      'Validação de atualizações de firmware FOTA e FUS: integridade, instalação e comportamento do aparelho depois de cada atualização.',
+      'Scripts em Python que executam rotinas repetitivas de teste e coletam resultados.',
+      'Investigação de falhas a partir dos logs do sistema para isolar a causa raiz.',
+      'Testes funcionais e de regressão, em times ágeis (Scrum).',
+    ],
+    acento: '#d4a85a',
+  },
 ];
 
 export const ARQUIPELAGO = { id: 'faculdade', nome: 'Faculdade', ids: ['bd_poo', 'aes_python', 'questionario_c', 'faculdade_cc'] };
 
 export const LEGENDA = [
-  { chave: 'torre', texto: 'Torre: experiência profissional' },
+  { chave: 'torre', texto: 'Torre: estágio de QA (experiência)' },
   { chave: 'ilha', texto: 'Ilha: projeto' },
   { chave: 'ponte', texto: 'Ponte de pedra: ordem do caminho' },
   { chave: 'ouro', texto: 'Bloco dourado: prova ou número' },
@@ -199,8 +217,8 @@ export const LEGENDA = [
 ];
 
 export const META = {
-  titulo: 'André Fecury · Portfólio em mundo de blocos 3D',
+  titulo: 'André Fecury · Desenvolvedor Android e backend',
   descricao:
-    'Portfólio de André Fecury em um mundo de blocos 3D: uma torre de experiência e ilhas de projetos sobre o rio. Software Quality, Engineering, Automation. Manaus, AM.',
+    'Portfólio de André Fecury, desenvolvedor Android e backend (Kotlin, Java/Spring, Flutter), em um mundo de blocos 3D: projetos em ilhas sobre o rio e o estágio de QA no Sidia como torre. Manaus, AM.',
   url: 'https://andrefecury.github.io/',
 };
