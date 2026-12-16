@@ -1,6 +1,6 @@
 # Portfólio em mundo de blocos (página principal)
 
-Versão 3D do portfólio: uma torre (experiência) e ilhas de blocos (projetos) sobre o rio, percorridas pela rolagem.
+Versão 3D do portfólio de desenvolvedor Android e backend: ilhas de blocos (projetos, na ordem AquaAlerta, QR Acesso, BookMind AI, Picped, primeiros projetos e faculdade) e, no fim do caminho, a torre do estágio de QA, sobre o rio, percorridas pela rolagem.
 HTML, CSS e JS puros, sem build. O three.js (0.170.0) vem do CDN jsDelivr, fixado por versão.
 
 - `index.html` (raiz): página; traz a lista de projetos já em HTML (funciona sem JS).
