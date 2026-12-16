@@ -119,7 +119,7 @@ function build({ mobile } = {}) {
 
 export default {
   id: 'aqualerta',
-  anchor: [26, 3, -34],
+  anchor: [0, 3, 0],
   radius: 13,
   height: 16,
   palette,

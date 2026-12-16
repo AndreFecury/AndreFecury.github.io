@@ -80,7 +80,7 @@ function build({ mobile } = {}) {
 
 export default {
   id: 'sidia',
-  anchor: [0, 3, 0],
+  anchor: [-4, 3, -300],
   radius: 7,
   height: 30,
   palette,
