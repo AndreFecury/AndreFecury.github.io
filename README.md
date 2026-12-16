@@ -10,7 +10,7 @@ Publicado com GitHub Pages em **https://andrefecury.github.io**.
 | `/` | **Mundo de blocos 3D** (página principal): torre de experiência e ilhas de projetos sobre o rio, guiado pela rolagem, com lista de projetos acessível | `index.html`, `css/`, `js/`, `tools/`, `img/`; documentação em [`MUNDO.md`](MUNDO.md) |
 | `/classico/` | **Versão clássica** (o portfólio anterior, "Encontro das Águas"), intacta e fora dos buscadores (`noindex`) | `classico/` |
 | `/v2/` | Redirecionamento para `/` (links antigos continuam funcionando) | `v2/index.html` |
-| `/qa/` | Relatório de testes e capturas de tela | `qa/` |
+| `/docs/qa/` | Relatório de testes e capturas de tela | `docs/qa/` |
 
 ---
 
