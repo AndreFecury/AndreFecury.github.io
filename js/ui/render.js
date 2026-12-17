@@ -18,7 +18,7 @@ export function hash(str) {
   return (h >>> 0).toString(36);
 }
 
-const ROTULO_TIPO = { torre: 'Experiência', ilha: 'Projeto', ilhota: 'Faculdade' };
+const ROTULO_TIPO = { torre: 'Experiência', ilha: 'Projeto', equipe: 'Projeto em equipe', primeiro: 'Primeiro projeto', ilhota: 'Faculdade' };
 export const rotuloTipo = (ilha) => ROTULO_TIPO[ilha.tipo] || 'Projeto';
 
 export function htmlLegenda(legenda) {
@@ -60,12 +60,15 @@ function htmlArtigo(ilha) {
 export function htmlLista({ ilhas, pessoa, arquipelago }) {
   const torre = ilhas.filter((i) => i.tipo === 'torre');
   const projetos = ilhas.filter((i) => i.tipo === 'ilha');
-  const faculdade = ilhas.filter((i) => i.tipo === 'ilhota');
+  const equipe = ilhas.filter((i) => i.tipo === 'equipe');
+  const faculdade = ilhas.filter((i) => i.tipo === 'primeiro' || i.tipo === 'ilhota');
   const nomeArq = arquipelago && arquipelago.nome ? arquipelago.nome : 'Faculdade';
   const email = esc(pessoa.email);
-  return `<header class="lista__cab"><h1 class="lista__titulo" id="lista-titulo" tabindex="-1">${esc(pessoa.nome)}</h1><p class="lista__sub">${esc(pessoa.titulo)}</p><p class="lista__resumo">${esc(pessoa.resumo)}</p><p class="lista__local">${esc(pessoa.local)}</p><nav class="lista__nav" aria-label="Seções da lista"><ul><li><a href="#lista-experiencia">Experiência</a></li><li><a href="#lista-projetos-h">Projetos</a></li><li><a href="#lista-faculdade">${esc(nomeArq)}</a></li><li><a href="#lista-contato">Contato</a></li></ul></nav></header>`
-    + `<section class="lista__sec" aria-labelledby="lista-experiencia"><h2 class="lista__h2" id="lista-experiencia">Experiência</h2>${torre.map(htmlArtigo).join('')}</section>`
-    + `<section class="lista__sec" aria-labelledby="lista-projetos-h"><h2 class="lista__h2" id="lista-projetos-h">Projetos</h2>${projetos.map(htmlArtigo).join('')}</section>`
-    + `<section class="lista__sec" aria-labelledby="lista-faculdade"><h2 class="lista__h2" id="lista-faculdade">Arquipélago da ${esc(nomeArq)}</h2>${faculdade.map(htmlArtigo).join('')}</section>`
+  const sec = (id, titulo, lista) => `<section class="lista__sec" aria-labelledby="${id}"><h2 class="lista__h2" id="${id}">${titulo}</h2>${lista.map(htmlArtigo).join('')}</section>`;
+  return `<header class="lista__cab"><h1 class="lista__titulo" id="lista-titulo" tabindex="-1">${esc(pessoa.nome)}</h1><p class="lista__sub">${esc(pessoa.titulo)}</p><p class="lista__resumo">${esc(pessoa.resumo)}</p><p class="lista__local">${esc(pessoa.local)}</p><nav class="lista__nav" aria-label="Seções da lista"><ul><li><a href="#lista-projetos-h">Projetos</a></li><li><a href="#lista-equipe">Em equipe</a></li><li><a href="#lista-faculdade">Primeiros projetos e ${esc(nomeArq.toLowerCase())}</a></li><li><a href="#lista-experiencia">Experiência</a></li><li><a href="#lista-contato">Contato</a></li></ul></nav></header>`
+    + sec('lista-projetos-h', 'Projetos em destaque', projetos)
+    + sec('lista-equipe', 'Projetos em equipe', equipe)
+    + sec('lista-faculdade', `Primeiros projetos e ${esc(nomeArq.toLowerCase())}`, faculdade)
+    + sec('lista-experiencia', 'Experiência', torre)
     + `<section class="lista__sec" aria-labelledby="lista-contato"><h2 class="lista__h2" id="lista-contato">Contato</h2><ul class="contato"><li><a href="${esc(pessoa.github)}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> (abre em nova aba)</span></a></li><li><a href="${esc(pessoa.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (abre em nova aba)</span></a></li><li><a href="mailto:${email}">${email}</a></li></ul></section>`;
 }

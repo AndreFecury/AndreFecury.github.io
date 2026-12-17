@@ -100,7 +100,7 @@ function build({ mobile } = {}) {
 
 export default {
   id: 'qracesso',
-  anchor: [-30, 3, -108],
+  anchor: [26, 3, -34],
   radius: 11,
   height: 18,
   palette,

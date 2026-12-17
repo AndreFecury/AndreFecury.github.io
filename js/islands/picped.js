@@ -91,7 +91,7 @@ function build({ mobile } = {}) {
 
 export default {
   id: 'picped',
-  anchor: [-4, 3, -72],
+  anchor: [-30, 3, -108],
   radius: 13,
   height: 13,
   palette,
