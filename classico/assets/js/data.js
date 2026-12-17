@@ -166,6 +166,27 @@ window.PORTFOLIO = {
       cor: "#8C7BC9",
     },
     {
+      id: "ota",
+      nome: "Servidor OTA",
+      ano: "2026",
+      tipo: ["backend", "mobile"],
+      destaque: true,
+      resumo: "Servidor que libera atualizações de aparelhos por etapas e pausa sozinho quando muitos falham, com um app Android de console que funciona sem internet.",
+      problema: "Liberar uma atualização para todos os aparelhos de uma vez e só descobrir depois que ela quebra.",
+      tecnologias: ["Java", "Spring Boot", "PostgreSQL", "Kotlin", "Jetpack Compose", "Room", "WorkManager"],
+      funcionalidades: [
+        "Libera a atualização para um percentual da frota, com sorteio estável por aparelho",
+        "Pausa sozinho acima de 10% de falha: na simulação com 35% de falha, pausou depois de 50 relatórios",
+        "Manifesto assinado (Ed25519) e relatórios idempotentes",
+        "App ota-console: pausa, retoma e muda o percentual mesmo sem internet (fila de ações e sincronização)"
+      ],
+      participacao: "Projeto individual.",
+      estado: "43 testes no servidor e 23 no app · repositórios privados",
+      imagens: [],
+      repo: "https://github.com/AndreFecury/ota-server",
+      cor: "#2F8F83",
+    },
+    {
       id: "picped",
       nome: "Picped",
       ano: "2026",

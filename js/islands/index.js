@@ -2,6 +2,7 @@
 import aqualerta from './aqualerta.js';
 import qracesso from './qracesso.js';
 import bookmind from './bookmind.js';
+import ota from './ota.js';
 import picped from './picped.js';
 import cubo from './cubo.js';
 import jogo from './jogo.js';
@@ -11,5 +12,5 @@ import questionario_c from './questionario_c.js';
 import faculdade_cc from './faculdade_cc.js';
 import sidia from './sidia.js';
 
-export const ilhas = [aqualerta, qracesso, bookmind, picped, cubo, jogo, bd_poo, aes_python, questionario_c, faculdade_cc, sidia];
-export { aqualerta, qracesso, bookmind, picped, cubo, jogo, bd_poo, aes_python, questionario_c, faculdade_cc, sidia };
+export const ilhas = [aqualerta, qracesso, bookmind, ota, picped, cubo, jogo, bd_poo, aes_python, questionario_c, faculdade_cc, sidia];
+export { aqualerta, qracesso, bookmind, ota, picped, cubo, jogo, bd_poo, aes_python, questionario_c, faculdade_cc, sidia };

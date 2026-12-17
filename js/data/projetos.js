@@ -84,8 +84,26 @@ export const ILHAS = [
     acento: '#7a5bc7',
   },
   {
-    id: 'picped',
+    id: 'ota',
     ordem: 3,
+    tipo: 'ilha',
+    nome: 'Servidor OTA',
+    linha:
+      'Servidor que libera uma atualização de aparelhos por etapas e pausa sozinho quando muitos falham, com um app Android de console que funciona sem internet.',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Kotlin', 'Jetpack Compose', 'Room', 'WorkManager'],
+    numero: { valor: '43', rotulo: 'testes no servidor (27 de unidade + 16 de integração)', fonte: 'README ota-server, seção Testes' },
+    repo: 'https://github.com/AndreFecury/ota-server',
+    detalhes: [
+      'Libera a atualização para um percentual da frota, com sorteio estável: o mesmo aparelho recebe sempre a mesma resposta.',
+      'Pausa sozinho quando a taxa de falha passa de 10%: na simulação com 35% de falha, o servidor pausou depois de 50 relatórios.',
+      'Manifesto assinado com Ed25519 e relatórios idempotentes (reenvio não conta duas vezes).',
+      'O app ota-console (Kotlin) lista os rollouts, pausa, retoma e muda o percentual, mesmo sem internet: a ação entra numa fila e é enviada quando a rede volta. Rodou no emulador contra o servidor, e tem 23 testes.',
+    ],
+    acento: '#2f8f83',
+  },
+  {
+    id: 'picped',
+    ordem: 4,
     tipo: 'equipe',
     nome: 'Picped',
     linha:
@@ -102,7 +120,7 @@ export const ILHAS = [
   },
   {
     id: 'cubo',
-    ordem: 4,
+    ordem: 5,
     tipo: 'primeiro',
     nome: 'Cubo Mágico 3D',
     linha: 'Cubo mágico 3x3 totalmente interativo em 3D, para celulares Android, feito no MIT App Inventor.',
@@ -117,7 +135,7 @@ export const ILHAS = [
   },
   {
     id: 'jogo',
-    ordem: 5,
+    ordem: 6,
     tipo: 'primeiro',
     nome: 'Jogo de Terror 3D',
     linha: 'Jogo de terror em primeira pessoa feito na Unity com C#.',
@@ -133,7 +151,7 @@ export const ILHAS = [
   },
   {
     id: 'bd_poo',
-    ordem: 6,
+    ordem: 7,
     tipo: 'ilhota',
     grupo: 'faculdade',
     nome: 'BD_POO',
@@ -147,7 +165,7 @@ export const ILHAS = [
   },
   {
     id: 'aes_python',
-    ordem: 7,
+    ordem: 8,
     tipo: 'ilhota',
     grupo: 'faculdade',
     nome: 'AES-python',
@@ -160,7 +178,7 @@ export const ILHAS = [
   },
   {
     id: 'questionario_c',
-    ordem: 8,
+    ordem: 9,
     tipo: 'ilhota',
     grupo: 'faculdade',
     nome: 'questionario-c',
@@ -173,7 +191,7 @@ export const ILHAS = [
   },
   {
     id: 'faculdade_cc',
-    ordem: 9,
+    ordem: 10,
     tipo: 'ilhota',
     grupo: 'faculdade',
     nome: 'Faculdade-CC',
@@ -187,7 +205,7 @@ export const ILHAS = [
   },
   {
     id: 'sidia',
-    ordem: 10,
+    ordem: 11,
     tipo: 'torre',
     nome: 'SIDIA',
     linha:
